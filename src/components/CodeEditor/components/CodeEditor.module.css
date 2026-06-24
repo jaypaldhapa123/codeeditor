@@ -320,3 +320,75 @@
       display: none;
     }
   }
+/* ── New: body layout wrapper (sidebar + main column side by side) ── */
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ── New: toolbar left section + generic icon button ── */
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.iconBtn:hover {
+  background: var(--color-bg-drag);
+}
+
+/* ── New: console/output pane for non-HTML run results ── */
+.consolePane {
+  flex: 1;
+  height: 100%;
+  overflow: auto;
+  background: var(--color-bg-root);
+  color: var(--color-tab-hover);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.consoleStderr {
+  color: #e25555;
+}
+
+.consoleHint {
+  color: var(--color-preview-label);
+  font-size: 11px;
+  margin-top: 14px;
+  font-family: sans-serif;
+}
+
+/* ── Mobile: body/sidebar layout adjustments ── */
+@media (max-width: 700px) {
+  .body {
+    position: relative;
+  }
+}

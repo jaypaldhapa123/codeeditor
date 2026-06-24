@@ -1,0 +1,90 @@
+.tabBar {
+  display: flex;
+  align-items: stretch;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--color-bg-toolbar);
+  border-bottom: 1px solid var(--color-border-main);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 10px;
+  font-size: 12.5px;
+  font-family: sans-serif;
+  color: var(--color-tab-default);
+  background: transparent;
+  border-right: 1px solid var(--color-border-main);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  max-width: 180px;
+  transition: color 0.12s, background 0.12s;
+}
+.tab:hover {
+  color: var(--color-tab-hover);
+  background: var(--color-bg-drag);
+}
+
+.tabActive {
+  color: var(--color-tab-active);
+  border-bottom: 2px solid var(--color-tab-active);
+  background: var(--color-bg-root);
+}
+
+.tabDragOver {
+  box-shadow: inset 2px 0 0 var(--color-tab-active);
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+.tabLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.closeBtn:hover {
+  opacity: 1;
+  background: var(--color-bg-drag);
+}
+
+.dirtyDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+  cursor: pointer;
+}
+.dirtyDot:hover {
+  opacity: 1;
+}
